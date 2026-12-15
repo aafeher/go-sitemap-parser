@@ -71,10 +71,12 @@ jobs:
     - name: Benchmarks
       run: go test -run '^$' -bench . -benchtime 1x .
 
+    # The version of govulncheck is pinned in the `go install` line, which
+    # Dependabot does not update: a new release is taken up by hand.
     - name: Vulnerability scan
       if: matrix.go-version == 'stable'
       run: |
-        go install golang.org/x/vuln/cmd/govulncheck@v1.5.0
+        go install golang.org/x/vuln/cmd/govulncheck@v1.11.0
         govulncheck ./...
 
     - name: Upload coverage reports to Codecov
